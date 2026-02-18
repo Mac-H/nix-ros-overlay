@@ -13,6 +13,9 @@ buildPythonPackage rec {
   pyproject = true;
   build-system = [ setuptools ];
 
+  # Avoid build install checks when cross-compiling  (They'll fail.  Even with qemu, nix isn't a fan and causes more headaches than they are worth
+  doInstallCheck = final.stdenv.buildPlatform == final.stdenv.hostPlatform;
+
   propagatedBuildInputs = [
     colcon-core
     colcon-library-path
